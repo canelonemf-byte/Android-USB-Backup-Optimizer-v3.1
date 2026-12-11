@@ -1,0 +1,122 @@
+{
+  "tipo": "android-mejoras-config",
+  "v": "2.1",
+  "autoria": "Autoría: Lázaro López Paz (con asistencia de IA)",
+  "licencia": "MIT (código) / CC BY 4.0 (docs)",
+  "nota": "Todas las mejoras vienen enabled=false. Activá (enabled=true) solo las que quieras; aplicar_mejoras.ps1 igual no aplica nada sin -Confirmar y sin respaldo < 24 h.",
+  "metodo_debloat": "desinstalar_usuario",
+  "nota_metodo_debloat": "HyperOS bloquea 'pm disable-user' para apps del sistema (SecurityException: Cannot disable system packages). Por eso el método por defecto es 'pm uninstall -k --user 0' (reversible con 'cmd package install-existing --user 0'). Alternativa: 'deshabilitar' (intenta disable-user y, si HyperOS lo bloquea, se detiene e informa).",
+  "mejoras": [
+    {
+      "id": "perf_animaciones_05",
+      "area": "rendimiento",
+      "descripcion": "Animaciones de ventana, transición y animator a 0.5x (sensación de mayor fluidez; no aumenta la potencia real).",
+      "tipo": "ajustes",
+      "ajustes": [
+        { "namespace": "global", "clave": "window_animation_scale", "valor": "0.5" },
+        { "namespace": "global", "clave": "transition_animation_scale", "valor": "0.5" },
+        { "namespace": "global", "clave": "animator_duration_scale", "valor": "0.5" }
+      ],
+      "riesgo": "bajo",
+      "enabled": false,
+      "evidencia": "E2"
+    },
+    {
+      "id": "bat_standby_restricted",
+      "area": "bateria",
+      "descripcion": "Pone apps elegidas en el bucket 'restricted' de App Standby (menos trabajo en segundo plano; pueden retrasarse notificaciones).",
+      "tipo": "standby_bucket",
+      "bucket": "restricted",
+      "paquetes": [],
+      "riesgo": "medio",
+      "enabled": false,
+      "evidencia": "E3"
+    },
+    {
+      "id": "bat_restringir_segundo_plano",
+      "area": "bateria",
+      "descripcion": "appops RUN_ANY_IN_BACKGROUND = ignore para apps elegidas (restringe ejecución en segundo plano).",
+      "tipo": "appops",
+      "op": "RUN_ANY_IN_BACKGROUND",
+      "modo": "ignore",
+      "paquetes": [],
+      "riesgo": "medio",
+      "enabled": false,
+      "evidencia": "E3"
+    },
+    {
+      "id": "alm_trim_caches",
+      "area": "almacenamiento",
+      "descripcion": "pm trim-caches 999G: pide a Android liberar cachés de apps. No borra archivos del usuario. No es reversible (las cachés se regeneran solas).",
+      "tipo": "trim_caches",
+      "riesgo": "bajo",
+      "enabled": false,
+      "evidencia": "E2"
+    },
+    {
+      "id": "alm_informe_archivos",
+      "area": "almacenamiento",
+      "descripcion": "INFORME (solo lectura): archivos grandes (>100 MB) y posibles duplicados (mismo tamaño + mismo nombre) en /sdcard. Nunca borra.",
+      "tipo": "informe_archivos",
+      "umbral_mb": 100,
+      "riesgo": "bajo",
+      "enabled": false,
+      "evidencia": "E1"
+    },
+    {
+      "id": "priv_revocar_permisos",
+      "area": "privacidad",
+      "descripcion": "Revoca permisos elegidos (ubicación/cámara/micrófono...) a apps elegidas. La app puede volver a pedirlos.",
+      "tipo": "revocar_permiso",
+      "items": [],
+      "ejemplo_items": [ { "paquete": "com.ejemplo.app", "permiso": "android.permission.ACCESS_FINE_LOCATION" } ],
+      "riesgo": "medio",
+      "enabled": false,
+      "evidencia": "E3"
+    },
+    {
+      "id": "priv_debloat_anuncios_telemetria",
+      "area": "privacidad_debloat",
+      "descripcion": "Quita para el usuario 0 apps de anuncios/telemetría de Xiaomi elegidas (lista editable). Reversible con install-existing.",
+      "tipo": "debloat",
+      "paquetes": [],
+      "candidatos_sugeridos": [
+        { "paquete": "com.miui.analytics", "riesgo": "bajo", "nota": "Xiaomi Analytics (telemetría). UAD-ng: Recommended." },
+        { "paquete": "com.miui.msa.global", "riesgo": "medio", "nota": "MSA, anuncios del sistema. UAD-ng: Recommended; guías HyperOS recomiendan revocar en Ajustes antes que quitar." },
+        { "paquete": "com.miui.daemon", "riesgo": "medio", "nota": "MIUI Daemon (recolección de datos). UAD-ng: Recommended; otras fuentes aconsejan conservarlo." }
+      ],
+      "riesgo": "medio",
+      "enabled": false,
+      "evidencia": "E2"
+    },
+    {
+      "id": "debloat_preinstaladas",
+      "area": "privacidad_debloat",
+      "descripcion": "Quita para el usuario 0 apps preinstaladas elegidas (lista editable).",
+      "tipo": "debloat",
+      "paquetes": [],
+      "candidatos_sugeridos": [
+        { "paquete": "com.miui.android.fashiongallery", "riesgo": "bajo", "nota": "Carrusel de fondos (Glance). UAD-ng: Recommended." },
+        { "paquete": "com.facebook.appmanager", "riesgo": "bajo", "nota": "Gestor de apps Facebook en segundo plano. UAD-ng: Recommended." },
+        { "paquete": "com.facebook.system", "riesgo": "bajo", "nota": "Instalador/stub de Facebook. UAD-ng: Recommended." },
+        { "paquete": "com.facebook.services", "riesgo": "bajo", "nota": "Facebook Services. UAD-ng: Recommended." },
+        { "paquete": "com.xiaomi.mipicks", "riesgo": "medio", "nota": "GetApps (tienda Xiaomi). UAD-ng: Recommended." },
+        { "paquete": "com.miui.bugreport", "riesgo": "bajo", "nota": "Mi Feedback. UAD-ng: Recommended." },
+        { "paquete": "com.miui.player", "riesgo": "bajo", "nota": "Mi Música. UAD-ng: Recommended." },
+        { "paquete": "com.miui.videoplayer", "riesgo": "bajo", "nota": "Mi Video. UAD-ng: Recommended." }
+      ],
+      "riesgo": "medio",
+      "enabled": false,
+      "evidencia": "E2"
+    },
+    {
+      "id": "seg_informe",
+      "area": "seguridad_respaldo",
+      "descripcion": "INFORME (solo lectura): parche de seguridad, cifrado, depuración USB, orígenes desconocidos. Recomienda desactivar Depuración USB al terminar.",
+      "tipo": "informe_seguridad",
+      "riesgo": "bajo",
+      "enabled": false,
+      "evidencia": "E3"
+    }
+  ]
+}

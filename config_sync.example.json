@@ -1,0 +1,22 @@
+{
+  "tipo": "usb-sync-config",
+  "v": "1.0",
+  "autoria": "Autoría: Lázaro López Paz (con asistencia de IA)",
+  "licencia": "MIT (código) / CC BY 4.0 (docs)",
+  "destino_local": "AndroidUSB_Dispositivos",
+  "modo_incremental": "tamano",
+  "perfil_transporte": "usb",
+  "wifi_ip": "",
+  "wifi_puerto": 5555,
+  "origenes": [
+    { "categoria": "DCIM", "ruta": "/sdcard/DCIM" },
+    { "categoria": "Documents", "ruta": "/sdcard/Documents" },
+    { "categoria": "Download", "ruta": "/sdcard/Download" }
+  ],
+  "rclone": {
+    "habilitado": false,
+    "remoto": "NOMBRE_REMOTO",
+    "carpeta_remota": "AndroidUSB-Backups",
+    "estado": "PENDIENTE DE VERIFICACIÓN: configurar rclone en tu PC (rclone config) y poner habilitado=true"
+  }
+}
