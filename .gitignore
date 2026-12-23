@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+
+# PowerShell & Windows / macOS
+Thumbs.db
+desktop.ini
+.DS_Store
+*.lnk
+
+# Secretos y entorno
+.env
+*.env
+.secrets/
+*.key
+
+# Logs y respaldos locales
+logs/
+*.log
+backups/
+respaldos/
+Dispositivos/
