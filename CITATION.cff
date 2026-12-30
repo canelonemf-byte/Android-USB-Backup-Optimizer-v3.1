@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Si utilizas este software, por favor cítalo usando estos metadatos."
+title: "Android USB Backup Optimizer v3.1 (AUBO)"
+version: "3.1.0"
+date-released: "2026-12-20"
+type: software
+authors:
+  - family-names: "López Paz"
+    given-names: "Lázaro"
+    orcid: "https://orcid.org/0000-0001-8601-1963"
+    affiliation: "Investigador independiente, El Prat de Llobregat, Barcelona, España"
+license: "MIT"
+keywords:
+  - android
+  - usb-backup
+  - adb
+  - backup-optimizer

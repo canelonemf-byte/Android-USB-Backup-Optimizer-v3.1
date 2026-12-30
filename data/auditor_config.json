@@ -1,5 +1,6 @@
 {
   "modo_duplicados": "avisar",
   "prohibidos_heredados": [],
-  "exigir_etiquetas_docs": false
+  "exigir_etiquetas_docs": false,
+  "autor": "Lázaro López Paz, El Prat de Llobregat, Barcelona, España"
 }

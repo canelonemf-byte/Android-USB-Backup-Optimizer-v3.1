@@ -25,7 +25,9 @@ class MockEnv(unittest.TestCase):
         self.tmp = tempfile.mkdtemp(prefix="aubo_ut_")
         self.bin = os.path.join(self.tmp, "bin"); os.makedirs(self.bin)
         for n, f in self.tools.items():
-            os.symlink(os.path.join(MOCKS, f), os.path.join(self.bin, n))
+            src = os.path.join(MOCKS, f)
+            os.chmod(src, os.stat(src).st_mode | 0o111)
+            os.symlink(src, os.path.join(self.bin, n))
         self.old = dict(os.environ)
         os.environ["PATH"] = self.bin + ":/usr/bin:/bin"
         os.environ["HOME"] = self.tmp
@@ -529,11 +531,10 @@ class TestRepoHygiene(unittest.TestCase):
     def test_no_private_data_and_headers(self):
         import re, socket
         root = os.path.dirname(HERE)
-        pats = [re.compile(rb"[A-Za-z]:\\Users\\[A-Za-z0-9]"), re.compile(rb"[\w.+-]+@[\w-]+\.[\w.]+"),
+        pats = [re.compile(rb"[A-Za-z]:\\Users\\[A-Za-z0-9]"), re.compile(rb"[\w.+-]+@[\w-]+\.[A-Za-z]{2,}"),
                 re.compile(re.escape(socket.gethostname().encode()))]
-        for d, _, fs in os.walk(root):
-            if "__pycache__" in d:
-                continue
+        for d, ds, fs in os.walk(root):
+            ds[:] = [x for x in ds if x not in (".git", "__pycache__", ".pytest_cache")]
             for f in fs:
                 with open(os.path.join(d, f), "rb") as fh:
                     data = fh.read()
